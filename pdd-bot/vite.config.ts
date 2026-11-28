@@ -1,4 +1,5 @@
 import {defineConfig} from 'vite'
+import react from '@vitejs/plugin-react'
 import {viteSingleFile} from 'vite-plugin-singlefile'
 import {compression} from 'vite-plugin-compression2'
 import tailwindcss from '@tailwindcss/vite';
@@ -13,7 +14,8 @@ export default defineConfig({
         },
     },
     plugins: [
-        tailwindcss(), 
+        tailwindcss(),
+        react(),
         viteSingleFile(), 
         compression({algorithms: ['gzip']})
     ],

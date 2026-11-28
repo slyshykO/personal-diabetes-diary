@@ -1,6 +1,7 @@
 module State
 
-open Fastoch.Elmish
+open Elmish
+open Feliz.Router
 
 type Route =
     | Home
@@ -17,34 +18,40 @@ let pathFromRoute route =
     match route with
     | Home -> "/"
     | Counter -> "/counter"
-    | NotFound [] -> "/"
-    | NotFound parts -> Router.formatParts parts
+    | NotFound parts -> Router.formatPath parts
 
-type Model =
-    { Counter: int
-      Route: Route }
+type Model = { Counter: int; Route: Route }
 
 type Action =
     | Incr
     | Decr
     | Reset
-    | Navigate of Route
     | UrlChanged of string list
 
-let init() =
-    { Counter = 0
-      Route = Router.current () |> routeFromPathParts }, Cmd.none
+let init () =
+    {
+        Counter = 0
+        Route = Router.currentPath () |> routeFromPathParts
+    },
+    Cmd.none
 
 let update cmd model =
     match cmd with
-    | Incr -> { model with Counter = model.Counter + 1}, Cmd.none
-    | Decr -> { model with Counter = model.Counter - 1 |> max 0}, Cmd.none
-    | Reset -> { model with Counter = 0}, Cmd.none
-    | Navigate route ->
-        model, route |> pathFromRoute |> Router.navigate UrlChanged
+    | Incr ->
+        { model with
+            Counter = model.Counter + 1
+        },
+        Cmd.none
+    | Decr ->
+        { model with
+            Counter = model.Counter - 1 |> max 0
+        },
+        Cmd.none
+    | Reset -> { model with Counter = 0 }, Cmd.none
     | UrlChanged parts ->
         printf "URL changed: %A" parts
-        { model with Route = routeFromPathParts parts }, Cmd.none
 
-let subscriptions _ =
-    Router.subscribe UrlChanged
+        { model with
+            Route = routeFromPathParts parts
+        },
+        Cmd.none

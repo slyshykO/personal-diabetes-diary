@@ -1,13 +1,12 @@
 ﻿module Main
 
-open Fastoch.Elmish
-open Fastoch.Elmish.HMR
+open Elmish
+open Elmish.React
+open Elmish.HMR
 
 open State
 open View
 
-
 Program.mkProgram init update view
-|> Program.withSubscription subscriptions
-|> Program.withFastoch "app"
+|> Program.withReactSynchronous "app"
 |> Program.run
