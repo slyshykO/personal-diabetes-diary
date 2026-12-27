@@ -14,7 +14,7 @@
 
   <ItemGroup>
     <PackageReference Include="Feliz" Version="3.4.0" />
-    <PackageReference Include="alex312.Feliz.Router" Version="4.100.0" />
+    <PackageReference Include="alex312.Feliz.Router" Version="4.101.0" />
     <PackageReference Include="Fable.Elmish" Version="5.0.2" />
     <PackageReference Include="Fable.Elmish.React" Version="5.6.0" />
     <PackageReference Include="Fable.Elmish.HMR" Version="9.0.0" />
